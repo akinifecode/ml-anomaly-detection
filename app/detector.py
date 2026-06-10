@@ -34,7 +34,7 @@ class ZScoreDetector:
         self.mean_: np.ndarray | None = None
         self.std_: np.ndarray | None = None
 
-    def fit(self, X: np.ndarray) -> "ZScoreDetector":
+    def fit(self, X: np.ndarray) -> ZScoreDetector:
         self.mean_ = X.mean(axis=0)
         self.std_ = X.std(axis=0)
         self.std_[self.std_ == 0] = 1.0  # avoid divide-by-zero on constant features
@@ -77,7 +77,7 @@ class AnomalyDetector:
     def is_fitted(self) -> bool:
         return self._pipeline is not None
 
-    def fit(self, X: np.ndarray) -> "AnomalyDetector":
+    def fit(self, X: np.ndarray) -> AnomalyDetector:
         self._pipeline = Pipeline(
             steps=[
                 ("scaler", StandardScaler()),
@@ -153,7 +153,7 @@ class AnomalyDetector:
         )
 
     @classmethod
-    def load(cls, path) -> "AnomalyDetector":
+    def load(cls, path) -> AnomalyDetector:
         blob = joblib.load(path)
         det = cls(**blob["params"])
         det._pipeline = blob["pipeline"]

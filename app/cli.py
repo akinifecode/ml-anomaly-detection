@@ -48,7 +48,10 @@ def main() -> None:
         for reading, res in zip(_DEMO_READINGS, results, strict=True):
             flag = "ANOMALY" if res.is_anomaly else "normal "
             drivers = ", ".join(res.contributing_features) or "-"
-            print(f"  [{flag}] score={res.anomaly_score:+.3f} drivers={drivers}  {json.dumps(reading)}")
+            print(
+                f"  [{flag}] score={res.anomaly_score:+.3f} "
+                f"drivers={drivers}  {json.dumps(reading)}"
+            )
 
 
 if __name__ == "__main__":

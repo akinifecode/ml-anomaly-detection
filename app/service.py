@@ -37,7 +37,9 @@ def _evaluate(detector: AnomalyDetector, X: np.ndarray, y: np.ndarray) -> dict:
 
 def train(settings: Settings) -> tuple[AnomalyDetector, dict]:
     """Train on a fresh synthetic set and evaluate on a disjoint test set."""
-    train_ds = data.generate(settings.train_samples, settings.anomaly_fraction, seed=settings.random_state)
+    train_ds = data.generate(
+        settings.train_samples, settings.anomaly_fraction, seed=settings.random_state
+    )
     test_ds = data.generate(
         max(settings.train_samples // 3, 600),
         settings.anomaly_fraction,
@@ -94,7 +96,9 @@ class AnomalyService:
         """Evaluate the current model on a fresh labelled test stream."""
         self.ensure_model()
         assert self.detector is not None
-        test_ds = data.generate(900, self.settings.anomaly_fraction, seed=self.settings.random_state + 7)
+        test_ds = data.generate(
+            900, self.settings.anomaly_fraction, seed=self.settings.random_state + 7
+        )
         metrics = _evaluate(self.detector, test_ds.X, test_ds.y)
         self.last_metrics = metrics
         return metrics
