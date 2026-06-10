@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CONTAMINATION: ${CONTAMINATION:-0.10}
+      N_ESTIMATORS: ${N_ESTIMATORS:-200}
+      DATA_DIR: /data
+    volumes:
+      - model-data:/data
+
+volumes:
+  model-data:
